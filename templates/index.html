@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lost And Found Portal</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7fb;
+            color: #1e293b;
+        }
+
+        header {
+            background: #172554;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        .nav-buttons a {
+            display: inline-block;
+            padding: 10px 16px;
+            margin: 4px;
+            border-radius: 6px;
+            text-decoration: none;
+            color: white;
+            background: #2563eb;
+        }
+
+        .nav-buttons .logout {
+            background: #dc2626;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 85px 20px;
+            background: #dbeafe;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .buttons a {
+            display: inline-block;
+            padding: 13px 25px;
+            margin: 8px;
+            border-radius: 6px;
+            text-decoration: none;
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .buttons a:hover,
+        .nav-buttons a:hover {
+            opacity: 0.85;
+        }
+
+        .info {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .info h2 {
+            margin-bottom: 15px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h2>Lost & Found Portal</h2>
+
+        <div class="nav-buttons">
+
+            {% if session.get('user_id') %}
+
+                <span>Welcome, {{ session.get('user_name') }}</span>
+
+                <a href="/dashboard">My Dashboard</a>
+
+                <a href="/logout" class="logout">Logout</a>
+
+            {% else %}
+
+                <a href="/login">Login</a>
+                <a href="/register">Register</a>
+
+            {% endif %}
+
+        </div>
+    </header>
+
+    <section class="hero">
+
+        <h1>Welcome to Lost & Found Portal</h1>
+
+        <p>A simple platform to report lost and found items.</p>
+
+        <div class="buttons">
+
+            <a href="/report-lost">Report Lost Item</a>
+
+            <a href="/report-found">Report Found Item</a>
+
+            <a href="/items">View Lost & Found Items</a>
+
+        </div>
+
+    </section>
+
+    <section class="info">
+
+        <h2>How It Works</h2>
+
+        <p>
+            Report lost items, share found items and help people
+            recover their belongings.
+        </p>
+
+    </section>
+
+    <footer>
+
+        <p>© 2026 Lost & Found Portal | All Rights Reserved</p>
+
+    </footer>
+
+</body>
+</html>

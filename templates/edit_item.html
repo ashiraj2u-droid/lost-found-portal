@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit {{ item_type }} Item</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 22px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: #2563eb;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Edit {{ item_type }} Item</h2>
+
+    <form method="POST" action="{% if item_type == 'Lost' %}/edit-lost/{{ item.id }}{% else %}/edit-found/{{ item.id }}{% endif %}">
+
+        <label>Item Name</label>
+        <input type="text" name="item_name" value="{{ item.item_name }}" required>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ item.category }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ item.description }}</textarea>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ item.location }}" required>
+
+        <label>Date</label>
+        <input type="date" name="date" value="{{ item.date }}" required>
+
+        <label>Contact</label>
+        <input type="text" name="contact" value="{{ item.contact }}" required>
+
+        <button type="submit">Update Item</button>
+
+    </form>
+
+    <a href="/dashboard" class="back">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

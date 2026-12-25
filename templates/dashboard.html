@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard - Lost & Found Portal</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            background: #f0f4f8;
+            color: #172554;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .welcome {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            color: #1d4ed8;
+            margin-top: 35px;
+        }
+
+        .item {
+            background: white;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px #ccc;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-right: 8px;
+        }
+
+        .edit-btn:hover {
+            background: #1d4ed8;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 20px;
+            background: #1d4ed8;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .empty {
+            color: #64748b;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Reports Dashboard</h1>
+
+<p class="welcome">
+    Welcome, {{ session.get('user_name') }}!
+</p>
+
+
+<!-- My Lost Items -->
+<h2>My Lost Items</h2>
+
+{% for item in lost_items %}
+
+<div class="item">
+
+    <h3>{{ item.item_name }}</h3>
+
+    <p>Category: {{ item.category }}</p>
+    <p>Description: {{ item.description }}</p>
+    <p>Location: {{ item.location }}</p>
+    <p>Date: {{ item.date }}</p>
+    <p>Contact: {{ item.contact }}</p>
+
+    <a href="/edit-lost/{{ item.id }}" class="edit-btn">
+        Edit
+    </a>
+
+    <form action="/delete-lost/{{ item.id }}" method="POST"
+          style="display:inline;"
+          onsubmit="return confirm('Delete this lost item?');">
+
+        <button class="delete-btn" type="submit">
+            Delete
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<p class="empty">You have not reported any lost items.</p>
+
+{% endfor %}
+
+
+<!-- My Found Items -->
+<h2>My Found Items</h2>
+
+{% for item in found_items %}
+
+<div class="item">
+
+    <h3>{{ item.item_name }}</h3>
+
+    <p>Category: {{ item.category }}</p>
+    <p>Description: {{ item.description }}</p>
+    <p>Location: {{ item.location }}</p>
+    <p>Date: {{ item.date }}</p>
+    <p>Contact: {{ item.contact }}</p>
+
+    <a href="/edit-found/{{ item.id }}" class="edit-btn">
+        Edit
+    </a>
+
+    <form action="/delete-found/{{ item.id }}" method="POST"
+          style="display:inline;"
+          onsubmit="return confirm('Delete this found item?');">
+
+        <button class="delete-btn" type="submit">
+            Delete
+        </button>
+
+    </form>
+
+</div>
+
+{% else %}
+
+<p class="empty">You have not reported any found items.</p>
+
+{% endfor %}
+
+
+<a href="/" class="back">Back to Home</a>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Report Lost Item</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #dbeafe;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #172554;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #1d4ed8;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Report Lost Item</h2>
+
+    <form method="POST" action="/report-lost">
+
+        <input type="text" name="item_name"
+        placeholder="Item Name" required>
+
+        <select name="category" required>
+            <option value="">Select Category</option>
+            <option>Mobile</option>
+            <option>Wallet</option>
+            <option>Documents</option>
+            <option>Bag</option>
+            <option>Other</option>
+        </select>
+
+        <textarea name="description"
+        placeholder="Item Description" required></textarea>
+
+        <input type="text" name="location"
+        placeholder="Lost Location" required>
+
+        <input type="date" name="date" required>
+
+        <input type="tel" name="contact"
+        placeholder="Contact Number" required>
+
+        <button type="submit">Submit Report</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
