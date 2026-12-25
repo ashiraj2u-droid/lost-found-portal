@@ -1,173 +1,250 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lost And Found Portal</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lost & Found Portal</title>
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, sans-serif;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
 
-        body {
-            background: #f4f7fb;
-            color: #1e293b;
-        }
+body {
+    background: #f5f7ff;
+    color: #172554;
+}
 
-        header {
-            background: #172554;
-            color: white;
-            padding: 22px 8%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-        }
+header {
+    background: #101c3c;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 20px #0002;
+}
 
-        header h2 {
-            font-size: 24px;
-        }
+header h2 {
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
 
-        .nav-buttons a {
-            display: inline-block;
-            padding: 10px 16px;
-            margin: 4px;
-            border-radius: 6px;
-            text-decoration: none;
-            color: white;
-            background: #2563eb;
-        }
+.nav-buttons a {
+    display: inline-block;
+    padding: 10px 17px;
+    margin: 4px;
+    border-radius: 25px;
+    text-decoration: none;
+    color: white;
+    background: #4255d4;
+    transition: 0.3s;
+}
 
-        .nav-buttons .logout {
-            background: #dc2626;
-        }
+.nav-buttons a:hover {
+    background: #6475ff;
+    transform: translateY(-2px);
+}
 
-        .hero {
-            text-align: center;
-            padding: 85px 20px;
-            background: #dbeafe;
-        }
+.nav-buttons .logout {
+    background: #e63946;
+}
 
-        .hero h1 {
-            font-size: 38px;
-            margin-bottom: 15px;
-        }
+.welcome {
+    margin-right: 8px;
+}
 
-        .hero p {
-            font-size: 17px;
-            margin-bottom: 30px;
-        }
+.hero {
+    text-align: center;
+    padding: 100px 20px;
+    background: linear-gradient(135deg, #172554, #4f46e5);
+    color: white;
+}
 
-        .buttons a {
-            display: inline-block;
-            padding: 13px 25px;
-            margin: 8px;
-            border-radius: 6px;
-            text-decoration: none;
-            background: #1d4ed8;
-            color: white;
-        }
+.hero h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
 
-        .buttons a:hover,
-        .nav-buttons a:hover {
-            opacity: 0.85;
-        }
+.hero p {
+    font-size: 18px;
+    color: #e0e7ff;
+    margin-bottom: 35px;
+}
 
-        .info {
-            text-align: center;
-            padding: 55px 20px;
-        }
+.buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
 
-        .info h2 {
-            margin-bottom: 15px;
-        }
+.buttons a {
+    display: inline-block;
+    padding: 15px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    background: white;
+    color: #253b9b;
+    font-weight: bold;
+    transition: 0.3s;
+}
 
-        footer {
-            background: #172554;
-            color: white;
-            text-align: center;
-            padding: 18px;
-            margin-top: 30px;
-        }
+.buttons a:hover {
+    background: #dbeafe;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #0003;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                text-align: center;
-            }
+.info {
+    text-align: center;
+    padding: 65px 20px;
+}
 
-            .hero h1 {
-                font-size: 28px;
-            }
-        }
-    </style>
+.info h2 {
+    font-size: 30px;
+    margin-bottom: 18px;
+    color: #243b8a;
+}
+
+.info p {
+    font-size: 17px;
+    color: #64748b;
+    line-height: 1.7;
+    max-width: 650px;
+    margin: auto;
+}
+
+.features {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 0 20px 60px;
+}
+
+.feature {
+    background: white;
+    padding: 25px;
+    width: 260px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 5px 20px #17255412;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px #17255420;
+}
+
+.feature h3 {
+    color: #4338ca;
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #64748b;
+    line-height: 1.5;
+}
+
+footer {
+    background: #101c3c;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 70px 15px;
+    }
+
+    .hero h1 {
+        font-size: 31px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .buttons a {
+        width: 90%;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h2>Lost & Found Portal</h2>
+<header>
+    <h2>🔍 Lost & Found Portal</h2>
 
-        <div class="nav-buttons">
+    <div class="nav-buttons">
+        {% if session.get('user_id') %}
+            <span class="welcome">Welcome, {{ session.get('user_name') }}</span>
+            <a href="/dashboard">My Dashboard</a>
+            <a href="/logout" class="logout">Logout</a>
+        {% else %}
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        {% endif %}
+    </div>
+</header>
 
-            {% if session.get('user_id') %}
+<section class="hero">
+    <h1>Find What You Have Lost!</h1>
+    <p>Lost something? Found something? Help people reconnect with their belongings.</p>
 
-                <span>Welcome, {{ session.get('user_name') }}</span>
+    <div class="buttons">
+        <a href="/report-lost">📢 Report Lost Item</a>
+        <a href="/report-found">🎒 Report Found Item</a>
+        <a href="/items">🔎 View All Items</a>
+    </div>
+</section>
 
-                <a href="/dashboard">My Dashboard</a>
+<section class="info">
+    <h2>How It Works</h2>
+    <p>Our Lost & Found Portal makes it easy to report missing belongings and share found items. Together, we can help people recover what matters to them.</p>
+</section>
 
-                <a href="/logout" class="logout">Logout</a>
+<section class="features">
+    <div class="feature">
+        <h3>📢 Report Lost</h3>
+        <p>Share details about items you have lost.</p>
+    </div>
 
-            {% else %}
+    <div class="feature">
+        <h3>🎒 Report Found</h3>
+        <p>Help someone by reporting an item you found.</p>
+    </div>
 
-                <a href="/login">Login</a>
-                <a href="/register">Register</a>
+    <div class="feature">
+        <h3>🔎 Search Items</h3>
+        <p>Browse reported items and find your belongings.</p>
+    </div>
+</section>
 
-            {% endif %}
-
-        </div>
-    </header>
-
-    <section class="hero">
-
-        <h1>Welcome to Lost & Found Portal</h1>
-
-        <p>A simple platform to report lost and found items.</p>
-
-        <div class="buttons">
-
-            <a href="/report-lost">Report Lost Item</a>
-
-            <a href="/report-found">Report Found Item</a>
-
-            <a href="/items">View Lost & Found Items</a>
-
-        </div>
-
-    </section>
-
-    <section class="info">
-
-        <h2>How It Works</h2>
-
-        <p>
-            Report lost items, share found items and help people
-            recover their belongings.
-        </p>
-
-    </section>
-
-    <footer>
-
-        <p>© 2026 Lost & Found Portal | All Rights Reserved</p>
-
-    </footer>
+<footer>
+    <p>© 2026 Lost & Found Portal | All Rights Reserved</p>
+</footer>
 
 </body>
 </html>
+```
