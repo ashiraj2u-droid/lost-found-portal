@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,17 +49,17 @@
             cursor: pointer;
         }
 
-        button:hover {
-            background: #172554;
-        }
-
-        p {
+        .message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 12px;
             text-align: center;
         }
 
-        a {
-            color: #1d4ed8;
-        }
+        a { color: #1d4ed8; }
+        p { text-align: center; }
     </style>
 </head>
 
@@ -66,15 +67,25 @@
     <div class="container">
         <h2>Login Account</h2>
 
-        <form method="POST" action="/login">
-            <input type="email" name="email" placeholder="Email Address" required>
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
 
-            <input type="password" name="password" placeholder="Password" required>
+        <form method="POST" action="{{ url_for('login') }}">
+            <input type="email" name="email"
+                   placeholder="Email Address" required>
+
+            <input type="password" name="password"
+                   placeholder="Password" required>
 
             <button type="submit">Login</button>
         </form>
 
-        <p>Don't have an account? <a href="/register">Register</a></p>
+        <p>Don't have an account?
+            <a href="/register">Register</a>
+        </p>
     </div>
 </body>
 </html>

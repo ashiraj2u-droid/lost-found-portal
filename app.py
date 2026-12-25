@@ -179,6 +179,7 @@ def delete_found(item_id):
     return redirect("/items")
 
 
+# Dashboard with Statistics
 @app.route("/dashboard")
 def dashboard():
     if "user_id" not in session:
@@ -196,12 +197,19 @@ def dashboard():
         (session["user_id"],)
     ).fetchall()
 
+    total_lost = len(lost_items)
+    total_found = len(found_items)
+    total_reports = total_lost + total_found
+
     conn.close()
 
     return render_template(
         "dashboard.html",
         lost_items=lost_items,
-        found_items=found_items
+        found_items=found_items,
+        total_lost=total_lost,
+        total_found=total_found,
+        total_reports=total_reports
     )
 
 

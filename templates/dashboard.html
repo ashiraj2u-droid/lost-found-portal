@@ -9,56 +9,112 @@
     <style>
         * {
             box-sizing: border-box;
-            font-family: Arial, sans-serif;
+            font-family: 'Segoe UI', Arial, sans-serif;
         }
 
         body {
             margin: 0;
-            padding: 25px;
-            background: #f0f4f8;
+            padding: 30px 6%;
+            background: #f3f5ff;
             color: #172554;
         }
 
-        h1 {
+        .header {
             text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .header h1 {
+            font-size: 34px;
             margin-bottom: 10px;
         }
 
         .welcome {
+            color: #64748b;
+            font-size: 17px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 28px 20px;
+            border-radius: 15px;
             text-align: center;
-            margin-bottom: 30px;
+            box-shadow: 0 5px 20px #17255412;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px #17255420;
+        }
+
+        .stat-card h3 {
+            color: #64748b;
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4338ca;
         }
 
         h2 {
-            color: #1d4ed8;
+            color: #263b91;
             margin-top: 35px;
+            border-bottom: 2px solid #dbeafe;
+            padding-bottom: 10px;
         }
 
         .item {
             background: white;
-            padding: 18px;
-            margin: 15px 0;
-            border-radius: 10px;
-            box-shadow: 0 2px 6px #ccc;
+            padding: 22px;
+            margin: 18px 0;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px #17255410;
+            transition: 0.3s;
+        }
+
+        .item:hover {
+            box-shadow: 0 7px 20px #17255420;
+        }
+
+        .item h3 {
+            color: #4338ca;
+            font-size: 21px;
+        }
+
+        .item p {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .edit-btn, .delete-btn, .back {
+            display: inline-block;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .edit-btn {
+            background: #2563eb;
         }
 
         .delete-btn {
             background: #dc2626;
-            color: white;
-            border: none;
-            padding: 10px 16px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-
-        .edit-btn {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 5px;
-            text-decoration: none;
-            margin-right: 8px;
         }
 
         .edit-btn:hover {
@@ -70,33 +126,65 @@
         }
 
         .back {
-            display: inline-block;
-            margin-top: 25px;
-            padding: 12px 20px;
-            background: #1d4ed8;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
+            background: #172554;
+            margin-top: 30px;
         }
 
         .empty {
             color: #64748b;
-            padding: 10px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        @media(max-width: 700px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 27px;
+            }
+
+            body {
+                padding: 20px 15px;
+            }
         }
     </style>
 </head>
 
 <body>
 
-<h1>My Reports Dashboard</h1>
+<div class="header">
+    <h1>📊 My Reports Dashboard</h1>
+    <p class="welcome">
+        Welcome, {{ session.get('user_name') }}!
+    </p>
+</div>
 
-<p class="welcome">
-    Welcome, {{ session.get('user_name') }}!
-</p>
+<!-- Dashboard Statistics -->
+<div class="stats">
+
+    <div class="stat-card">
+        <h3>📢 Total Lost Items</h3>
+        <div class="number">{{ total_lost }}</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>🎒 Total Found Items</h3>
+        <div class="number">{{ total_found }}</div>
+    </div>
+
+    <div class="stat-card">
+        <h3>📋 Total Reports</h3>
+        <div class="number">{{ total_reports }}</div>
+    </div>
+
+</div>
 
 
 <!-- My Lost Items -->
-<h2>My Lost Items</h2>
+<h2>📢 My Lost Items</h2>
 
 {% for item in lost_items %}
 
@@ -134,7 +222,7 @@
 
 
 <!-- My Found Items -->
-<h2>My Found Items</h2>
+<h2>🎒 My Found Items</h2>
 
 {% for item in found_items %}
 
@@ -171,7 +259,7 @@
 {% endfor %}
 
 
-<a href="/" class="back">Back to Home</a>
+<a href="/" class="back">← Back to Home</a>
 
 </body>
 </html>
