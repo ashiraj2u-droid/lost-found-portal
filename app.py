@@ -1,12 +1,20 @@
 
+import os
 from flask import Flask, render_template, request, redirect, flash, session
 from database import create_tables, get_db_connection
 from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
-app.secret_key = "lost_found_secret_key"
+app.secret_key = os.environ.get("SECRET_KEY", "lost_found_secret_key")
 
 create_tables()
+
+
+# PostgreSQL query helper
+def db_execute(conn, query, params=()):
+    cursor = conn.cursor()
+    cursor.execute(query, params)
+    return cursor
 
 
 # Clear old error messages but preserve success messages
@@ -50,8 +58,9 @@ def register():
         conn = get_db_connection()
 
         try:
-            conn.execute(
-                "INSERT INTO users (name, email, password) VALUES (?, ?, ?)",
+            db_execute(
+                conn,
+                "INSERT INTO users (name, email, password) VALUES (%s, %s, %s)",
                 (name, email, hashed_password)
             )
 
@@ -60,6 +69,7 @@ def register():
             return redirect("/login")
 
         except Exception:
+            conn.rollback()
             flash("Email already registered.", "error")
 
         finally:
@@ -82,8 +92,9 @@ def login():
         conn = get_db_connection()
 
         try:
-            user = conn.execute(
-                "SELECT * FROM users WHERE email = ?",
+            user = db_execute(
+                conn,
+                "SELECT * FROM users WHERE email = %s",
                 (email,)
             ).fetchone()
 
@@ -91,10 +102,8 @@ def login():
             conn.close()
 
         if user and check_password_hash(user["password"], password):
-
             session["user_id"] = user["id"]
             session["user_name"] = user["name"]
-
             return redirect("/")
 
         flash("Invalid email or password!", "error")
@@ -113,10 +122,10 @@ def report_lost():
         conn = get_db_connection()
 
         try:
-            conn.execute("""
+            db_execute(conn, """
                 INSERT INTO lost_items
                 (user_id, item_name, category, description, location, date, contact)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """, (
                 session["user_id"],
                 request.form["item_name"],
@@ -128,6 +137,11 @@ def report_lost():
             ))
 
             conn.commit()
+
+        except Exception:
+            conn.rollback()
+            flash("Could not submit lost item report.", "error")
+            return redirect("/report-lost")
 
         finally:
             conn.close()
@@ -149,10 +163,10 @@ def report_found():
         conn = get_db_connection()
 
         try:
-            conn.execute("""
+            db_execute(conn, """
                 INSERT INTO found_items
                 (user_id, item_name, category, description, location, date, contact)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                VALUES (%s, %s, %s, %s, %s, %s, %s)
             """, (
                 session["user_id"],
                 request.form["item_name"],
@@ -164,6 +178,11 @@ def report_found():
             ))
 
             conn.commit()
+
+        except Exception:
+            conn.rollback()
+            flash("Could not submit found item report.", "error")
+            return redirect("/report-found")
 
         finally:
             conn.close()
@@ -182,13 +201,15 @@ def view_items():
     conn = get_db_connection()
 
     try:
-        lost_items = conn.execute(
-            "SELECT * FROM lost_items WHERE item_name LIKE ? ORDER BY id DESC",
+        lost_items = db_execute(
+            conn,
+            "SELECT * FROM lost_items WHERE item_name ILIKE %s ORDER BY id DESC",
             ('%' + search + '%',)
         ).fetchall()
 
-        found_items = conn.execute(
-            "SELECT * FROM found_items WHERE item_name LIKE ? ORDER BY id DESC",
+        found_items = db_execute(
+            conn,
+            "SELECT * FROM found_items WHERE item_name ILIKE %s ORDER BY id DESC",
             ('%' + search + '%',)
         ).fetchall()
 
@@ -212,8 +233,9 @@ def delete_lost(item_id):
     conn = get_db_connection()
 
     try:
-        conn.execute(
-            "DELETE FROM lost_items WHERE id = ? AND user_id = ?",
+        db_execute(
+            conn,
+            "DELETE FROM lost_items WHERE id = %s AND user_id = %s",
             (item_id, session["user_id"])
         )
 
@@ -235,8 +257,9 @@ def delete_found(item_id):
     conn = get_db_connection()
 
     try:
-        conn.execute(
-            "DELETE FROM found_items WHERE id = ? AND user_id = ?",
+        db_execute(
+            conn,
+            "DELETE FROM found_items WHERE id = %s AND user_id = %s",
             (item_id, session["user_id"])
         )
 
@@ -249,7 +272,6 @@ def delete_found(item_id):
     return redirect("/items")
 
 
-# Dashboard with Statistics
 @app.route("/dashboard")
 def dashboard():
 
@@ -259,13 +281,15 @@ def dashboard():
     conn = get_db_connection()
 
     try:
-        lost_items = conn.execute(
-            "SELECT * FROM lost_items WHERE user_id = ? ORDER BY id DESC",
+        lost_items = db_execute(
+            conn,
+            "SELECT * FROM lost_items WHERE user_id = %s ORDER BY id DESC",
             (session["user_id"],)
         ).fetchall()
 
-        found_items = conn.execute(
-            "SELECT * FROM found_items WHERE user_id = ? ORDER BY id DESC",
+        found_items = db_execute(
+            conn,
+            "SELECT * FROM found_items WHERE user_id = %s ORDER BY id DESC",
             (session["user_id"],)
         ).fetchall()
 
@@ -295,8 +319,9 @@ def edit_lost(item_id):
     conn = get_db_connection()
 
     try:
-        item = conn.execute(
-            "SELECT * FROM lost_items WHERE id = ? AND user_id = ?",
+        item = db_execute(
+            conn,
+            "SELECT * FROM lost_items WHERE id = %s AND user_id = %s",
             (item_id, session["user_id"])
         ).fetchone()
 
@@ -306,11 +331,11 @@ def edit_lost(item_id):
 
         if request.method == "POST":
 
-            conn.execute("""
+            db_execute(conn, """
                 UPDATE lost_items
-                SET item_name = ?, category = ?, description = ?,
-                    location = ?, date = ?, contact = ?
-                WHERE id = ? AND user_id = ?
+                SET item_name = %s, category = %s, description = %s,
+                    location = %s, date = %s, contact = %s
+                WHERE id = %s AND user_id = %s
             """, (
                 request.form["item_name"],
                 request.form["category"],
@@ -323,7 +348,6 @@ def edit_lost(item_id):
             ))
 
             conn.commit()
-
             flash("Lost item updated successfully!", "success")
             return redirect("/dashboard")
 
@@ -342,8 +366,9 @@ def edit_found(item_id):
     conn = get_db_connection()
 
     try:
-        item = conn.execute(
-            "SELECT * FROM found_items WHERE id = ? AND user_id = ?",
+        item = db_execute(
+            conn,
+            "SELECT * FROM found_items WHERE id = %s AND user_id = %s",
             (item_id, session["user_id"])
         ).fetchone()
 
@@ -353,11 +378,11 @@ def edit_found(item_id):
 
         if request.method == "POST":
 
-            conn.execute("""
+            db_execute(conn, """
                 UPDATE found_items
-                SET item_name = ?, category = ?, description = ?,
-                    location = ?, date = ?, contact = ?
-                WHERE id = ? AND user_id = ?
+                SET item_name = %s, category = %s, description = %s,
+                    location = %s, date = %s, contact = %s
+                WHERE id = %s AND user_id = %s
             """, (
                 request.form["item_name"],
                 request.form["category"],
@@ -370,7 +395,6 @@ def edit_found(item_id):
             ))
 
             conn.commit()
-
             flash("Found item updated successfully!", "success")
             return redirect("/dashboard")
 
@@ -382,7 +406,6 @@ def edit_found(item_id):
 
 @app.route("/logout")
 def logout():
-
     session.clear()
     return redirect("/")
 
